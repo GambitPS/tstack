@@ -13,7 +13,7 @@ agent guard hook blocks any write to the upstream repo.
 - **Claude first, one Codex seat.** Opus 5.5 is the primary model for
   everything. `sol-loop` is now `opus-loop`, a fresh-context Opus reviewer
   ("sol loop" still triggers it). `council` keeps one cross-provider seat:
-  GPT-6.1 Sol through Codex for correctness, and Opus for player and house
+  GPT-6.2 Sol through Codex for correctness, and Opus for player and house
   rules. Meta's Muse Spark 1.3, through the CLI proxy, gives a one-off
   sign-off review and stands in for Sol when Codex is out of usage.
 - **Images go to Codex.** New `codex-image` skill: Codex's image tool through
