@@ -33,10 +33,14 @@ GOOD
 
 > ✅ My "new worktree" default was ignored when starting new threads on existing worktrees. Super unintuitive. Now your preferences always apply.
 
-End the description with the public model name and harness that made the
-changes, for example `Created with <model> in <harness>.` Include subagent
-models that wrote part of the change. Use the model name the harness reports.
-If model identity is unavailable, name the harness without guessing a model.
+End the description with the model name and harness that made the changes, for
+example `Created with <model> in <harness>.` Include subagent models that wrote
+part of the change. Use the human-readable model name reported by the harness,
+runtime info, or model catalog rather than a raw slug. Treat models reported by
+the harness as public by default; do not omit or replace a known model name
+because it is newer than your training cutoff or unfamiliar. Use the harness
+name alone only when the harness does not expose a model identity, and never
+substitute another model's name.
 If the harness or the user's instructions give attribution lines for PRs,
 put them after this line; do not write a second, different attribution.
 
