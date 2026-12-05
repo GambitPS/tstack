@@ -23,6 +23,9 @@ agent guard hook blocks any write to the upstream repo.
   whether an asked-for change ships to production after the merge
   (`full-send` step 7; `full-stop` never deploys). Nothing Gambit-specific
   lives here, so upstream changes merge cleanly.
+- **`catch-up` asks before closing.** Upstream lets "catch up" alone close
+  the thread's own PRs and issues; here it asks first, like `modernize`, and
+  runs checks only where the repo says tests run.
 - **No review bots.** Our repos have no Greptile or Macroscope, so
   `babysit-pr` waits with `pr-wait --until green` there.
 

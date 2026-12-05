@@ -8,10 +8,11 @@ description: Trigger this if the user says 'catch up' or 'catch me up'.
 Get the user back into flow on an old thread with minimal cognitive load, or
 clear it out if the work is no longer needed.
 
-A "catch up" request authorizes closing this thread's own PRs/issues, posting
-the teammate handoff comment, rebasing with `--force-with-lease`, cleaning up
-task-started resources, and settling on Drop. Never merge or close a teammate's
-PR. Use `leaving-pr-comments` for every GitHub comment.
+A "catch up" request authorizes rebasing this thread's own branch with
+`--force-with-lease` and cleaning up task-started resources. It does not
+authorize closing anything or commenting on a teammate's PR: this fork asks
+first, as `modernize` does. Never merge or close a teammate's PR. Use
+`leaving-pr-comments` for every GitHub comment.
 
 ## 1. Check if the work is still needed
 
@@ -28,8 +29,13 @@ branch:
 Choose **DROP** only when the evidence is clear. Choose **CONTINUE** when the
 work is still needed or when dropping is a borderline call.
 
-## 2A. DROP — close, notify, clean up, settle
+## 2A. DROP — confirm, close, notify, clean up, settle
 
+0. **Confirm:** Ask the user with `AskUserQuestion` before closing or
+   commenting: the evidence in one or two lines, recommendation first, and
+   exactly what will be closed and where you will comment. Only an explicit
+   yes counts; "later" or no answer means leave everything open and report.
+   If they choose to continue instead, go to 2B.
 1. **Close:** Close this thread's open PR(s) and obsolete issues we opened,
    with a one-line reason. If closing in favor of a teammate's *open* PR, leave
    the shared bug/feature issue open for their PR to close.
@@ -56,7 +62,9 @@ work is still needed or when dropping is a borderline call.
      pushing and note the smallest credible rewrite in the ELI5.
    - Otherwise rebase onto the freshly fetched base (use a disposable worktree
      if the active one has uncommitted user edits), verify intent with
-     `git range-diff`, run focused checks for the touched area, and push with
+     `git range-diff`, run focused checks for the touched area where the
+     repo's `AGENTS.md`/`CLAUDE.md` says tests run (skip and say so if that
+     is another machine), and push with
      `--force-with-lease` against the pre-rebase head SHA.
    - With no PR yet, rebase a clean local branch onto latest base and leave
      dirty edits untouched.
@@ -66,5 +74,6 @@ work is still needed or when dropping is a borderline call.
    - **Where it's at:** PR/issue link, what's built, rebase/rework status, and
      live CI/review state.
    - **What's left:** 1–3 bullets on actual blockers or remaining work.
-   - **Next step:** one concrete action or single decision, recommendation
-     first.
+   - **Next step:** one concrete action, recommendation first. If it needs a
+     decision from the user, ask it with `AskUserQuestion` after the summary
+     rather than leaving it in the reply.
