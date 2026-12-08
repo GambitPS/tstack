@@ -15,16 +15,16 @@ or feedback. If the user's instructions name council members, use those.
 
 Upstream tstack seats one flagship model from each of three providers. This
 fork runs on Claude plus one Codex seat: two fresh-context Claude Opus
-delegates and one GPT-6.2 Sol delegate, all at high effort, each with a
+delegates and one GPT-6.1 Sol delegate, all at high effort, each with a
 different lens:
 
 | Seat | Model | Lens |
 | --- | --- | --- |
-| Correctness | GPT-6.2 Sol (Codex) | Bugs, broken callers, mismatch with intent, the case that happened. |
+| Correctness | GPT-6.1 Sol (Codex) | Bugs, broken callers, mismatch with intent, the case that happened. |
 | Player | Claude Opus | What the player or user actually sees and does: behaviour, fidelity to the reference the repo follows, regressions in nearby flows. |
 | House rules | Claude Opus | The repo's `AGENTS.md`/`CLAUDE.md` rules and Definition of Done, scope creep, and anything the change adds that the goal did not need. |
 
-Two providers, three lenses. Say so when you report. Use GPT-6.2 Sol, not
+Two providers, three lenses. Say so when you report. Use GPT-6.1 Sol, not
 GPT-6 Astra, unless the user asks for Astra: the Codex seat runs on a ChatGPT
 Plus allowance that it shares with image generation, and Astra uses about five
 times as much of it.
@@ -32,9 +32,9 @@ times as much of it.
 Start the Opus seats as native `Agent` subagents with `model: "opus"` and
 `run_in_background: false`. Start the Sol seat read-only:
 
-- In T3 Code: `delegate_task` on the `codex` provider, model `gpt-6.2-sol`,
+- In T3 Code: `delegate_task` on the `codex` provider, model `gpt-6.1-sol`,
   `reasoningEffort: high`.
-- Elsewhere: `codex exec -s read-only -m gpt-6.2-sol -c model_reasoning_effort=high -o review.md - < prompt.md`,
+- Elsewhere: `codex exec -s read-only -m gpt-6.1-sol -c model_reasoning_effort=high -o review.md - < prompt.md`,
   wrapped in `timeout 1800`. Put the prompt on stdin.
 
 Send all three in one message so they run in parallel. If your instructions
